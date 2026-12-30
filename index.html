@@ -104,15 +104,11 @@ h1 .morre{background:var(--grad-chama);-webkit-background-clip:text;background-c
 .stat span{font-size:12px;color:var(--marfim-55);line-height:1.35;display:block;margin-top:2px}
 
 .fenix-frame{position:relative;overflow:clip}
-.fenix-frame::before{content:"";position:absolute;inset:6% 0 -2% 0;background:radial-gradient(closest-side,rgba(255,120,30,.38),transparent);filter:blur(30px);z-index:0;animation:fenixGlow 1.8s ease-in-out infinite}
-.fenix-card{position:relative;z-index:1;animation:fenixVoo 3.6s ease-in-out infinite}
+.fenix-frame::before{content:"";position:absolute;inset:6% 0 -2% 0;background:radial-gradient(closest-side,rgba(255,120,30,.38),transparent);filter:blur(30px);z-index:0;opacity:.88}
+.fenix-card{position:relative;z-index:1}
 .fenix-card img{width:100%;height:auto;
   -webkit-mask-image:radial-gradient(ellipse 90% 84% at 50% 46%,#000 58%,transparent 97%);
-  mask-image:radial-gradient(ellipse 90% 84% at 50% 46%,#000 58%,transparent 97%);
-  transform-origin:50% 30%;animation:asasBatendo 1.8s ease-in-out infinite}
-@keyframes fenixVoo{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-@keyframes asasBatendo{0%,100%{transform:scaleY(1) scaleX(1) rotate(0deg)}50%{transform:scaleY(1.04) scaleX(.982) rotate(-.7deg)}}
-@keyframes fenixGlow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+  mask-image:radial-gradient(ellipse 90% 84% at 50% 46%,#000 58%,transparent 97%)}
 .fenix-tag{position:absolute;z-index:2;left:14px;right:14px;bottom:7%;display:flex;align-items:center;gap:12px;background:rgba(20,10,46,.82);backdrop-filter:blur(10px);border:1px solid var(--linha);border-radius:16px;padding:12px 14px}
 .fenix-tag .av{width:40px;height:40px;flex:none;border-radius:12px;background:linear-gradient(140deg,var(--violeta),#3A25B8);display:grid;place-items:center;font-size:19px}
 .fenix-tag b{font-size:14.5px;display:block;line-height:1.2}
@@ -307,17 +303,22 @@ footer .fbrand{display:flex;align-items:center;justify-content:center;gap:9px;ma
 @keyframes bolhaPulse{0%{transform:scale(.97)}100%{transform:scale(1)}}
 
 /* ---------- acabamento premium ---------- */
-/* textura de brasas sobre a Noite */
+/* textura de brasas sobre a Noite — vive na camada .fundo-brasas, que se move em parallax leve */
 body{
   background-image:
-  radial-gradient(rgba(255,176,30,.13) 1px,transparent 1.6px),
-  radial-gradient(rgba(173,185,255,.10) 1px,transparent 1.6px),
   radial-gradient(700px 420px at 85% -60px,rgba(99,81,255,.38),transparent 65%),
   radial-gradient(560px 380px at -120px 38%,rgba(255,120,30,.14),transparent 60%),
   radial-gradient(600px 500px at 110% 78%,rgba(99,81,255,.22),transparent 62%);
-  background-size:150px 150px,230px 230px,auto,auto,auto;
-  background-position:0 0,64px 96px,0 0,0 0,0 0;
+  background-size:auto,auto,auto;
+  background-position:0 0,0 0,0 0;
 }
+.fundo-brasas{position:fixed;inset:-44px 0;z-index:-1;pointer-events:none;
+  background-image:
+  radial-gradient(rgba(255,176,30,.13) 1px,transparent 1.6px),
+  radial-gradient(rgba(173,185,255,.10) 1px,transparent 1.6px);
+  background-size:150px 150px,230px 230px;
+  background-position:0 0,64px 96px;
+  will-change:transform}
 /* vidro fosco + sombra suave + filete de luz nos cartões */
 .pain,.step,.fit-card,.stat,.quiz3,details,.comp-card{
   backdrop-filter:blur(10px) saturate(1.25);
@@ -327,14 +328,13 @@ body{
 .pain,.fit-card,.quiz3,.stat{border-color:rgba(173,185,255,.28)}
 .chat{border-color:rgba(173,185,255,.3);box-shadow:0 26px 56px rgba(2,0,12,.5),inset 0 1px 0 rgba(255,249,240,.06)}
 .cena,.manifesto,.final{box-shadow:0 30px 70px rgba(2,0,12,.5),inset 0 1px 0 rgba(255,249,240,.07)}
-/* Fênix solta sobre o fundo: sem moldura, sem anel — só o brilho das pontas das asas pulsando no ritmo do voo */
+/* Fênix solta sobre o fundo: sem moldura, sem anel — imagem estática, só o brilho fixo das pontas das asas */
 .fenix-frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
   background:
   radial-gradient(240px 180px at 10% 16%,rgba(255,150,40,.34),transparent 70%),
   radial-gradient(240px 180px at 90% 16%,rgba(255,150,40,.34),transparent 70%),
   radial-gradient(300px 200px at 50% 88%,rgba(255,110,30,.16),transparent 70%);
-  filter:blur(16px);animation:asasGlow 1.8s ease-in-out infinite}
-@keyframes asasGlow{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+  filter:blur(16px);opacity:.72}
 .fenix-tag{box-shadow:0 14px 34px rgba(2,0,12,.45),inset 0 1px 0 rgba(255,249,240,.08)}
 /* títulos com mais peso e presença */
 h1{text-shadow:0 0 46px rgba(99,81,255,.35)}
@@ -354,7 +354,7 @@ h2{font-weight:900}
 h1 .morre{background-size:220% 100%;animation:gradMove 7s ease-in-out infinite alternate}
 @keyframes gradMove{from{background-position:0% 50%}to{background-position:100% 50%}}
 /* reveal suave ao rolar, no ritmo da LP PH Projetos — sem JS, tudo continua visível */
-.rv-ready .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv-ready .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--rvd,0s)}
 .rv-ready .rv.in{opacity:1;transform:none}
 /* hover com brilho nos cartões */
 .pain,.step,.fit-card,.comp-card,.quiz3,details{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
@@ -439,9 +439,18 @@ footer .fig:hover{text-decoration:underline}
 .palco h2 em{font-style:normal;background:var(--grad-chama);-webkit-background-clip:text;background-clip:text;color:transparent}
 .palco p{color:var(--marfim-70);font-size:clamp(16.5px,2.6vw,19px);max-width:32em;margin:0 auto 28px}
 .palco p strong{color:var(--marfim)}
+
+/* ---------- barra de progresso de leitura ---------- */
+.progresso-leitura{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;pointer-events:none;background:var(--grad-chama);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- cena-modelo em passos ---------- */
+.cena-ready .rv-step{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.cena-ready .rv-step.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<div class="fundo-brasas" aria-hidden="true"></div>
+<div class="progresso-leitura" id="barraProgresso" aria-hidden="true"></div>
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
@@ -640,26 +649,26 @@ footer .fig:hover{text-decoration:underline}
             <span class="av" aria-hidden="true">🔥</span>
             <span><b>WhatsApp da loja</b><span>Fênix atendendo</span></span>
           </div>
-          <div class="bolha cliente">Oi! Vi o guarda-roupa no Instagram. Consegue me passar o <b>total com o frete</b>?<small>14:18</small></div>
-          <div class="bolha fenix"><span class="quem">Fênix · IA</span>Consigo sim! Já registrei seu pedido e passei para a equipe finalizar o cálculo do frete. <b>Prazo combinado: até 14:30.</b> Te chamo aqui assim que estiver pronto. 🙌<small>14:18</small></div>
-          <div class="bolha equipe"><span class="quem">Equipe · assumiu o pedido</span>Prontinho! Segue o orçamento completo: guarda-roupa + frete para o seu bairro, com condições de pagamento. Qualquer dúvida, é só chamar aqui.<small>14:23</small></div>
+          <div class="bolha cliente rv-step">Oi! Vi o guarda-roupa no Instagram. Consegue me passar o <b>total com o frete</b>?<small>14:18</small></div>
+          <div class="bolha fenix rv-step"><span class="quem">Fênix · IA</span>Consigo sim! Já registrei seu pedido e passei para a equipe finalizar o cálculo do frete. <b>Prazo combinado: até 14:30.</b> Te chamo aqui assim que estiver pronto. 🙌<small>14:18</small></div>
+          <div class="bolha equipe rv-step"><span class="quem">Equipe · assumiu o pedido</span>Prontinho! Segue o orçamento completo: guarda-roupa + frete para o seu bairro, com condições de pagamento. Qualquer dúvida, é só chamar aqui.<small>14:23</small></div>
           <button class="replay" type="button" id="replayBtn">↻ Rever a conversa</button>
         </div>
 
         <div class="timeline">
-          <div class="tl-item">
+          <div class="tl-item rv-step">
             <span class="tl-hora">14:18</span><span class="tl-dot"></span>
             <div><h3>O cliente pede o total com frete</h3><p>A Fênix responde na hora, coleta os dados e registra o pedido — ninguém precisa parar o que está fazendo.</p></div>
           </div>
-          <div class="tl-item chama">
+          <div class="tl-item chama rv-step">
             <span class="tl-hora">14:18</span><span class="tl-dot"></span>
             <div><h3>Prazo criado: 14:30</h3><p>O retorno entra na fila com <strong style="color:var(--marfim)">responsável e prazo visíveis</strong> para toda a equipe.</p><span class="chip">Fila de retornos · pendente · com dono</span></div>
           </div>
-          <div class="tl-item verde">
+          <div class="tl-item verde rv-step">
             <span class="tl-hora">14:23</span><span class="tl-dot"></span>
             <div><h3>A equipe assume e envia</h3><p>Com os dados que o cliente já passou, a equipe monta e envia o orçamento completo — <strong style="color:var(--marfim)">7 minutos antes do prazo</strong>.</p></div>
           </div>
-          <div class="resultado">
+          <div class="resultado rv-step">
             <span aria-hidden="true" style="font-size:22px">✅</span>
             <span><b>Orçamento enviado no prazo.</b> <span>O cliente foi atendido, acompanhado e não precisou chamar o concorrente.</span></span>
             <span class="tempo"><b><span class="count" data-to="5">5</span> <em>min</em></b><small>do pedido às 14:18 ao envio às 14:23</small></span>
@@ -1068,12 +1077,94 @@ footer .fig:hover{text-decoration:underline}
   var reduzMov = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.rv'));
   if(!reduzMov && 'IntersectionObserver' in window && reveals.length){
+    // Cascata: irmãos .rv no mesmo pai ganham atraso crescente e curto (onda), teto de 0,4s
+    var paisVistos = [], contIrmaos = [];
+    reveals.forEach(function(el){
+      var p = el.parentElement; if(!p) return;
+      var idx = paisVistos.indexOf(p);
+      if(idx === -1){ paisVistos.push(p); contIrmaos.push(0); idx = paisVistos.length - 1; }
+      var d = Math.min(contIrmaos[idx] * 0.1, 0.4);
+      contIrmaos[idx]++;
+      el.style.setProperty('--rvd', d + 's');
+      el.setAttribute('data-rvd', d);
+    });
     document.documentElement.classList.add('rv-ready');
     var robs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); robs.unobserve(e.target); } });
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var el = e.target;
+          el.classList.add('in');
+          robs.unobserve(el);
+          // limpa o atraso depois da entrada, para o hover não herdar o delay
+          var d = parseFloat(el.getAttribute('data-rvd') || '0');
+          setTimeout(function(){ el.style.removeProperty('--rvd'); }, (d + 0.7) * 1000);
+        }
+      });
     }, {threshold:.1});
     reveals.forEach(function(el){ robs.observe(el); });
-    setTimeout(function(){ reveals.forEach(function(el){ el.classList.add('in'); }); }, 4000);
+    setTimeout(function(){ reveals.forEach(function(el){ el.classList.add('in'); el.style.removeProperty('--rvd'); }); }, 4000);
+  }
+
+  // Cena-modelo em passos: falas do celular e passos da linha do tempo entram em sequência
+  var cenaEl = document.querySelector('.cena');
+  if(cenaEl && !reduzMov && 'IntersectionObserver' in window){
+    var bolhasCena = Array.prototype.slice.call(cenaEl.querySelectorAll('#chat .bolha'));
+    var passosTl = Array.prototype.slice.call(cenaEl.querySelectorAll('.tl-item'));
+    var resultadoCena = cenaEl.querySelector('.resultado');
+    var gruposCena = [];
+    for(var gi = 0; gi < 3; gi++){
+      var g = [];
+      if(bolhasCena[gi]) g.push(bolhasCena[gi]);
+      if(passosTl[gi]) g.push(passosTl[gi]);
+      if(g.length) gruposCena.push(g);
+    }
+    if(resultadoCena) gruposCena.push([resultadoCena]);
+    var todosPassos = Array.prototype.slice.call(cenaEl.querySelectorAll('.rv-step'));
+    if(todosPassos.length){
+      cenaEl.classList.add('cena-ready');
+      var cenaTimers = [];
+      function mostrarPassos(){
+        cenaTimers.forEach(clearTimeout); cenaTimers = [];
+        todosPassos.forEach(function(el){ el.classList.add('in'); });
+      }
+      var cenaObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            cenaObs.disconnect();
+            gruposCena.forEach(function(grupo, i){
+              cenaTimers.push(setTimeout(function(){
+                grupo.forEach(function(el){ el.classList.add('in'); });
+              }, i * 350));
+            });
+            cenaTimers.push(setTimeout(mostrarPassos, gruposCena.length * 350 + 800));
+          }
+        });
+      }, {threshold:.25});
+      cenaObs.observe(cenaEl);
+      setTimeout(function(){ cenaObs.disconnect(); mostrarPassos(); }, 5000);
+    }
+  }
+
+  // Barra de progresso de leitura + parallax leve das brasas (um listener só, via rAF)
+  var barraProg = document.getElementById('barraProgresso');
+  var camadaBrasas = document.querySelector('.fundo-brasas');
+  if(barraProg || camadaBrasas){
+    var rolTick = false;
+    function atualizarRolagem(){
+      if(rolTick) return;
+      rolTick = true;
+      requestAnimationFrame(function(){
+        rolTick = false;
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        var p = max > 0 ? Math.min(Math.max((h.scrollTop || document.body.scrollTop || 0) / max, 0), 1) : 0;
+        if(barraProg) barraProg.style.transform = 'scaleX(' + p + ')';
+        if(camadaBrasas && !reduzMov) camadaBrasas.style.transform = 'translateY(' + (-p * 32) + 'px)';
+      });
+    }
+    window.addEventListener('scroll', atualizarRolagem, {passive:true});
+    window.addEventListener('resize', atualizarRolagem);
+    atualizarRolagem();
   }
 
   // Contador animado (números reais da cena-modelo)
